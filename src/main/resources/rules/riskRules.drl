@@ -1,0 +1,30 @@
+package rules;
+
+import org.kie.api.runtime.process.WorkflowProcessInstance;
+
+rule "Evaluate Low Risk"
+    ruleflow-group "EvaluateRiskGroup"
+    when
+        $processInstance: WorkflowProcessInstance()
+        Number(floatValue < 100000.0) from $processInstance.getVariable("investmentAmount")
+    then
+        $processInstance.setVariable("riskLevel", "LOW");
+end
+
+rule "Evaluate Medium Risk"
+    ruleflow-group "EvaluateRiskGroup"
+    when
+        $processInstance: WorkflowProcessInstance()
+        Number(floatValue >= 100000.0 && floatValue < 500000.0) from $processInstance.getVariable("investmentAmount")
+    then
+        $processInstance.setVariable("riskLevel", "MEDIUM");
+end
+
+rule "Evaluate High Risk"
+    ruleflow-group "EvaluateRiskGroup"
+    when
+        $processInstance: WorkflowProcessInstance()
+        Number(floatValue >= 500000.0) from $processInstance.getVariable("investmentAmount")
+    then
+        $processInstance.setVariable("riskLevel", "HIGH");
+end

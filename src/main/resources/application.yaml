@@ -1,0 +1,30 @@
+server:
+  port: 8005
+spring:
+  application:
+    name: Task-POC
+  kafka:
+    bootstrap-servers: localhost:9092
+
+  datasource:
+    name: jbpm
+    username: sa
+    password: sa
+    url: jdbc:h2:file:./data/jbpm-poc;MODE=LEGACY;NON_KEYWORDS=VALUE;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+
+
+  jpa:
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+        dialect: org.hibernate.dialect.H2Dialect
+    show-sql: true
+
+
+  jbpm:
+    group-id: com.task
+    artifact-id: interview-poc-app
+    version: 1.0.0
+    process-id: Process_InvestmentVerification
